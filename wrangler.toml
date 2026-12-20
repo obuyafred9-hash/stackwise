@@ -1,5 +1,8 @@
 name = "stackwise"
 compatibility_date = "2025-01-01"
+main = "src/index.ts"
+compatibility_flags = ["nodejs_compat"]
 
 [assets]
 directory = "."
+binding = "ASSETS"

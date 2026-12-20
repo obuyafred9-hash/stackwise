@@ -1,0 +1,8 @@
+node_modules/
+.git/
+.wrangler/
+src/
+package.json
+package-lock.json
+README.md
+wrangler.toml
