@@ -49,7 +49,6 @@ footer a{color:#374151;margin:0 8px}
 <li>Lifetime access, one-time payment</li>
 </ul>
 <a class="btn secondary" href="https://secret-redactor.stackwisehq.workers.dev">Try it out</a>
-<button id="checkout-button" class="btn" type="button">Lifetime access &mdash; $9</button>
 <p class="price">$9 one-time</p>
 <p style="font-size:14px;color:#6b7280">Secure checkout. Instant delivery after payment. 14-day refund policy.</p>
 </div>
@@ -89,28 +88,6 @@ const checkoutConfirmation = document.getElementById("checkout-confirmation");
 if (new URLSearchParams(window.location.search).has("checkout_id")) {
   checkoutConfirmation.style.display = "block";
 }
-
-const checkoutButton = document.getElementById("checkout-button");
-checkoutButton.addEventListener("click", async () => {
-  checkoutButton.disabled = true;
-  checkoutButton.textContent = "Opening checkout...";
-
-  try {
-    const response = await fetch("/api/checkout", { method: "POST" });
-    const data = await response.json();
-
-    if (!response.ok || !data.url) {
-      throw new Error(data.error || "Unable to create checkout.");
-    }
-
-    window.location.href = data.url;
-  } catch (error) {
-    checkoutButton.disabled = false;
-    checkoutButton.textContent = "Lifetime access — $9";
-    alert(error instanceof Error ? error.message : "Unable to create checkout.");
-  }
-});
-
 </script>
 </body>
 </html>
