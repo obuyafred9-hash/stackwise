@@ -11,11 +11,6 @@ interface Env {
   POLAR_PRODUCT_ID: string;
 }
 
-interface CheckoutRequest {
-  email?: string;
-  externalCustomerId?: string;
-}
-
 function json(data: unknown, status = 200): Response {
   return new Response(JSON.stringify(data), {
     status,
@@ -29,20 +24,15 @@ export default {
 
     if (request.method === "POST" && url.pathname === "/api/checkout") {
       try {
-        let body: CheckoutRequest = {};
-        if (request.headers.get("content-type")?.includes("application/json")) {
-          body = await request.json() as CheckoutRequest;
-        }
-
         const polar = createPolar({
           accessToken: env.POLAR_ACCESS_TOKEN,
+          environment: "production",
+          server: "production",
         });
 
         const checkout = await polar.checkouts.create({
           products: [env.POLAR_PRODUCT_ID],
-          customerEmail: body.email,
-          externalCustomerId: body.externalCustomerId,
-          successUrl: `${url.origin}/?checkout_id={CHECKOUT_ID}`,
+          successUrl: "https://secret-redactor.stackwisehq.workers.dev/?checkout_id={CHECKOUT_ID}",
         });
 
         return json({ url: checkout.url });

@@ -15,7 +15,7 @@ main{max-width:960px;margin:auto;padding:24px 20px 60px}
 .card{border:1px solid #e5e7eb;border-radius:16px;padding:28px;margin:24px 0}
 .card h2{margin-top:0;font-size:28px}.price{font-size:22px;font-weight:800}
 ul{padding-left:20px;color:#374151}
-.btn{display:block;text-align:center;background:#111827;color:#fff;text-decoration:none;padding:15px 20px;border-radius:10px;font-weight:700;margin:12px 0}
+.btn{display:block;width:100%;border:0;cursor:pointer;text-align:center;background:#111827;color:#fff;text-decoration:none;padding:15px 20px;border-radius:10px;font-weight:700;margin:12px 0;font:inherit}
 .btn.secondary{background:#fff;color:#111827;border:2px solid #111827}
 section.policy{padding:36px 0;border-top:1px solid #e5e7eb;color:#374151}
 section.policy h2{color:#111827}
@@ -48,7 +48,7 @@ footer a{color:#374151;margin:0 8px}
 <li>Custom saved regex rules</li>
 <li>Lifetime access, one-time payment</li>
 </ul>
-<a id="checkout-button" class="btn" href="https://secret-redactor.stackwisehq.workers.dev">Try it out</a>
+<button id="checkout-button" class="btn" type="button">Try it out</button>
 <p class="price">$9 lifetime &middot; KES 1,172</p>
 <p style="font-size:14px;color:#6b7280">Secure checkout. Instant delivery after payment. 14-day refund policy.</p>
 </div>
@@ -88,6 +88,27 @@ const checkoutConfirmation = document.getElementById("checkout-confirmation");
 if (new URLSearchParams(window.location.search).has("checkout_id")) {
   checkoutConfirmation.style.display = "block";
 }
+
+const checkoutButton = document.getElementById("checkout-button");
+checkoutButton.addEventListener("click", async () => {
+  checkoutButton.disabled = true;
+  checkoutButton.textContent = "Opening checkout...";
+
+  try {
+    const response = await fetch("/api/checkout", { method: "POST" });
+    const data = await response.json();
+
+    if (!response.ok || !data.url) {
+      throw new Error(data.error || "Unable to create checkout.");
+    }
+
+    window.location.href = data.url;
+  } catch (error) {
+    checkoutButton.disabled = false;
+    checkoutButton.textContent = "Try it out";
+    alert(error instanceof Error ? error.message : "Unable to create checkout.");
+  }
+});
 
 </script>
 </body>
