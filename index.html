@@ -48,8 +48,9 @@ footer a{color:#374151;margin:0 8px}
 <li>Custom saved regex rules</li>
 <li>Lifetime access, one-time payment</li>
 </ul>
-<button id="checkout-button" class="btn" type="button">Try it out</button>
-<p class="price">$9 lifetime &middot; KES 1,172</p>
+<a class="btn secondary" href="https://secret-redactor.stackwisehq.workers.dev">Try it out</a>
+<button id="checkout-button" class="btn" type="button">Lifetime access &mdash; $9</button>
+<p class="price">KES 1,172 one-time</p>
 <p style="font-size:14px;color:#6b7280">Secure checkout. Instant delivery after payment. 14-day refund policy.</p>
 </div>
 
@@ -105,7 +106,7 @@ checkoutButton.addEventListener("click", async () => {
     window.location.href = data.url;
   } catch (error) {
     checkoutButton.disabled = false;
-    checkoutButton.textContent = "Try it out";
+    checkoutButton.textContent = "Lifetime access — $9";
     alert(error instanceof Error ? error.message : "Unable to create checkout.");
   }
 });
